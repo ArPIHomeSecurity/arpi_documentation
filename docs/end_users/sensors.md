@@ -1,44 +1,62 @@
-# Sensor list
+# Sensors
 <img src="https://img.shields.io/badge/Access-User-orange?style=square">
 
-You can list the sensors of the system. The sensors are the devices that are used
-to detect the events. The sensors can be sorted manually with drag and drop.
+Sensors detect events such as opening, motion, tamper, smoke, or water. A sensor must belong to one [area](areas.md) and one [zone](zones.md).
 
-You need to connect the sensors to the input terminals of the board. The input terminals are named CH01-CH15.
+## Sensor list
 
-List of the sensors give you an overview of the sensors and their settings.
+The sensor list shows each sensor’s status and configuration. Open a sensor to view its details.
 
----
+Administrators can reorder sensors by dragging their cards. This changes only the display order.
 
 ## Edit sensor
+
 <img src="https://img.shields.io/badge/Access-Administrator-red?style=square">
 
-* **Channel**: When editing a sensor you can set the input terminal first. Already connected input terminals are disabled in the dropdown list. You can also disconnect a sensor if you don't want
-to use it, but keep the other settings.
+### Binding
 
-* **Type**: The type of the sensor is currently not used in the behavior of the system, but 
-it is used to give you a hint of the type of the sensor.
+A sensor can use one of these sources:
 
-* **Description**: You can set a longer description of the sensor.
+* **Wired**: Select a board input channel. Used channels are unavailable, except where channel doubling is supported. Select **Disconnected** to keep the configuration without monitoring an input.
+* **Zigbee**: Select an available Zigbee device and binary-sensor entity. This option is shown only when Zigbee is supported.
 
-* **Enabled** If the sensor is disabled, it will not be used in the system for alerting.
+### Details and behavior
 
-* **Hidden**: If the sensor is hidden, it will not be displayed in the list of sensors on
-the main page.
+* **Sensor type**: Selects the sensor icon and category. Some types, such as tamper, use instant sensitivity.
+* **Name**: Required name, up to 16 characters.
+* **Description**: Optional details for identifying the sensor.
+* **Enabled**: Disabled sensors are not used for alerting.
+* **Hidden**: Hides the sensor from the main page unless it is alerting.
+* **Syren config**: Use the **System setting**, **Loud alarm**, or **Silent alert** behavior.
+* **Area**: Selects what is armed together.
+* **Zone**: Selects when and after which delay the sensor alerts.
 
-* **Syren**: You can control how to use the syren in case of an alert coming from this sensor.
-    * System: The syren will be controlled by the system.
-    * Load: The syren will be used independently from the system.
-    * Silent: The syren will not be used independently from the system.
+For wired sensors, V3 boards also require:
 
-* **Sensitivity**: You can control how to evaluate the active state of the sensor.
-    * System: The sensitivity will be controlled by the system.
-    * Instant alert: The sensor will be evaluated as active immediately.
-    * Custom: You can set the sensitivity of the sensor with a sliding time window and a threshold.
-    The sensor state will be evaluated as active if the number of active states in the time window
-    is greater than the threshold.
+* **Channel type**: Basic, Normal, Channel A, or Channel B.
+* **Contact type**: Normally Closed (NC) or Normally Open (NO).
+* **EOL count**: Single or Double EOL.
 
-* **Area**: The sensor must be assigned to an area and will be used for alert when the area
-is armed. See: [Area configuration](areas.md)
+See [Installing sensors](../security_engineers/installation-sensors.md) for wiring and EOL configuration.
 
-* **Zone**:  The sensor must be assigned to a zone and will be used for alert based on the zone configuration. See: [Zone configuration](zones.md)
+### Sensitivity
+
+* **System setting**: Uses the global alert sensitivity.
+* **Instant alert**: Reacts immediately to a valid sensor activation.
+* **Custom**: Set a monitoring period in seconds and the percentage of active readings required within that period to create an alert.
+
+## Calibrate wired sensors
+
+Use the refresh button to reset the reference value of one sensor or all sensors. Keep every affected sensor in its normal, inactive state while the system measures the new reference.
+
+## Delete a sensor
+
+An administrator can delete a sensor while the system is in the **Ready** state. Delete the sensor configuration only when its input or Zigbee entity is no longer needed.
+
+Configuration changes normally require the **Ready** state. Existing sensors can also be edited while the system reports **Invalid configuration**, so the problem can be corrected.
+
+## Related pages
+
+- [Areas](areas.md): Configure which sensors are armed together.
+- [Zones](zones.md): Configure when assigned sensors alert and which delays apply.
+- [Installing sensors](../security_engineers/installation-sensors.md): Check wiring, channel doubling, and EOL requirements.

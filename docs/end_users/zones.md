@@ -1,35 +1,45 @@
-# Zone list
+# Zones
 <img src="https://img.shields.io/badge/Access-User-orange?style=square">
 
-You can list the zones of the system. The zones are a set of sensors that are grouped together.
-The zones can be sorted manually with drag and drop.
+Zones define how assigned sensors react in each system state. Areas define which sensors are armed together; zones define when those sensors alert.
 
-The configuration of the zone displays the alert and arm delays of the sensors based on the arm state.
+Every sensor must belong to one zone.
 
-The zone shows the list of the assigned sensors. If you want to move a sensor to another zone, you can do it by editing the sensor and changing the zone.
+## Zone list
 
-Zones can be deleted if they have no sensors assigned.
+Each zone shows its delay settings and assigned sensors. Administrators can reorder zones by dragging their cards; this changes only the display order.
 
----
+Sensors can be moved to another zone from the zone list or from the sensor edit page. Dragging requires the **Ready** state and at least two zones.
+
 ## Edit zone
+
 <img src="https://img.shields.io/badge/Access-Administrator-red?style=square">
 
-* **Name**: A short name of the zone.
-* **Description**: A longer description of the zone.
+* **Name**: Required name, up to 32 characters.
+* **Description**: Required description, up to 128 characters.
 
-Use the check boxes if you want to enable alerting in the given arm state. You can set a delay
-before arming the sensors and a delay before alerting.
+For **Disarmed**, **Armed away**, and **Armed stay**, enable **Alert** when sensors in that state should create an alert.
 
-* **Arm states**: The arm states of the system. The arm states are the following:
-    * **Disarmed**: The system is not armed.
-    * **Armed home**: The system is armed in home mode. The home mode is used when you are at home.
-    * **Armed away**: The system is armed in away mode. The away mode is used when you are not at home.
+* **Arm delay**: Time after arming before the zone starts monitoring. Use it as an exit delay.
+* **Alert delay**: Time after sensor activation before the alert starts. Use it as an entry delay.
 
-* **Delays**:
-    * **Arm delay**: The delay before arming the sensors. It helps to leave the house after arming
-    the system.
-    * **Alert delay**: The delay before alerting. It helps to disarm the system before the alerting.
+All delays are in seconds. A delay of `0` is immediate; disabling alerting removes the delay for that state.
 
-!!! Hint
-    For creating a tamper zone you have to enable the alerting in all the arm states and set
-    the delays to 0.
+### Zone setup presets
+
+When creating a zone, select a preset or customize the values:
+
+* **Tamper**: Immediate alerts in all states for tamper or sabotage sensors.
+* **Instant**: Immediate alerts while armed away or armed stay; no alert while disarmed.
+* **Delayed**: Initial 30-second arm and alert delays for away and stay; customize as needed.
+
+Configuration changes require the monitoring system to be in the **Ready** state.
+
+## Delete a zone
+
+A zone can be deleted only when it has no assigned sensors and the system is **Ready**. Move or delete its sensors first.
+
+## Related pages
+
+- [Sensors](sensors.md): Move sensors between zones or change their zone assignment.
+- [Areas](areas.md): Configure the area that determines which sensors are armed together.

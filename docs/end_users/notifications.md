@@ -1,29 +1,57 @@
+# Notifications
 <img src="https://img.shields.io/badge/Access-Administrator-red?style=square">
 
-The system is able to send notifications by email and SMS. The notifications can be
-sent two recipients (two email and two phone number).
+Configure email, SMS, and voice-call notifications. Each recipient can be subscribed independently to the supported events.
 
-## Email
+## Email (SMTP)
 
-Configure an SMTP credential for sending emails to an email address.
+Configure the SMTP hostname, port, username, password, and up to two email addresses.
 
-You can disable the email notifications by unchecking the "Enable SMTP" checkbox without changing the subscription settings.
+* **SMTP enabled**: Activates email delivery without changing event subscriptions.
+* **Send test email**: Sends a test message to the configured addresses.
 
-The "Send test email" button can be used to test if the email settings are correct.
+Save changes before testing. The test button is available only while the system is in the **Ready** state.
 
 ## GSM
 
-Configure the GSM module settings to be able to send SMS messages to the given phone number.
+Configure the SIM PIN and up to two destination phone numbers.
 
-You can disable the SMS notifications by unchecking the "Enable GSM" checkbox without changing the subscription settings.
+* **GSM enabled**: Activates SMS and voice-call delivery without changing event subscriptions.
+* **Send test SMS**: Checks SMS delivery to the configured numbers.
+* **Test call**: Checks voice-call delivery.
+* **SMS messages**: Displays messages stored on the GSM modem and allows individual or bulk deletion.
 
-The "Send test SMS" button can be used to test if the GSM settings are correct.
+## SMS commands
 
-## Subscription
+When available, the **SMS action** section allows the system to receive control commands by SMS.
 
-You can subscribe the users for the events of the system.
+* **SMS action enabled**: Enables incoming command processing.
+* **Check phone number**: Accepts commands only from the configured phone numbers.
+* **Access code required**: Requires a valid user access code before the command.
+* **Commands are case sensitive**: Controls command matching.
 
-The users can be subscribed for the following events:
+The command text can be configured for **Arm away**, **Arm stay**, and **Disarm**. If an access code is required, send the access code first, followed by the command.
 
-* alert started/stopped
-* power outage started/stopped
+!!! warning
+    Enable phone-number checking and access-code protection unless the SMS command interface is intentionally open.
+
+## Subscriptions
+
+For each email address, phone number, or call destination, select the events that should generate notifications:
+
+* Alert started or stopped
+* Power outage started or restored
+* Local network issue started or restored
+* Internet issue started or restored
+
+Disabling SMTP or GSM pauses its delivery channel but preserves the selected subscriptions.
+
+## Location
+
+When available, configure the system location and contact details. The location name is included in email notifications.
+
+## Related pages
+
+- [Syren](syren.md): Configure the local audible alarm independently from remote notifications.
+- [Network](network.md): Configure the network monitored by connectivity notifications.
+- [Users](users.md): Manage the access codes used by protected SMS commands.

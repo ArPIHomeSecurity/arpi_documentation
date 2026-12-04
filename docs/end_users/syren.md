@@ -1,70 +1,76 @@
-![Access: Administrator](https://img.shields.io/badge/Access-Administrator-red?style=square)
+# Syren
+<img src="https://img.shields.io/badge/Access-Administrator-red?style=square">
 
-Configure global sounder behaviors, operational delays, and alert thresholds for the primary syren.
+Configure the system-wide sounder mode, timing, and sensor alert sensitivity for the primary syren connected to `GO-/+`.
 
----
+## Syren volume
 
-### Syren Volume
+This setting controls whether the syren sounds. It does not change the acoustic volume of the connected device.
 
-Controls the acoustic output level of the syren during system alerts.
+* **Normal**: Sensor-level settings decide. Sensors set to **System setting** use a loud alert by default.
+* **Silent alert**: Uses silent alerts by default, but an individual sensor set to **Loud alarm** can still sound the syren.
+* **Loud alarm (forced)**: Forces the syren to sound for alerts, overriding per-sensor silent settings.
 
-* **Normal**: The syren operates at default acoustic volume when an alert condition occurs.
-* **Silent alert**: The syren remains silent during an alert. Notifications (SMS/Email/MQTT) will still be dispatched.
-* **Loud alarm**: Forces maximum syren output during an alert, overriding individual sensors configured as silent.
+Other notifications, such as SMS, email, or MQTT notifications, are not suppressed by a silent syren alert.
 
-### Syren Timing
+## Syren timing
 
-Manages operational time offsets and duration limits for the alarm sounder.
+* **Delay**: Time in seconds from the alert start until the syren activates.
+* **Duration**: Time in seconds from the alert start until the syren automatically stops. The delay is part of this duration, so it should normally be longer than the configured delay.
 
-* **Delay**: Time offset (in seconds) between initial alert detection and physical syren activation.
-* **Stop time**: Total duration (in seconds) the syren will sound before automatically silencing. A value of `0` disables auto-stop (syren sounds continuously until manual disarm).
+A duration of `0` disables automatic stopping; the syren remains on until the alert is stopped or the system is disarmed.
 
 ```text
-          Alert Triggered                          Syren Muted
-              |                                       |
-              v<- Delay (s) ->|<--- Stop Time (s) --->|
-        ======+---------------+=======================+======> Time (s)
-                            |                       |
-                            +-- Syren Active (ON) --+
+Alert starts    Delay ends        Duration ends
+     |             |                    |
+     v<-- Delay -->|<-- Syren active -->|
+=====+-------------+====================+====> Time (s)
 ```
 
-### Alert Sensitivity (Duty-Cycle Threshold)
+## Alert sensitivity (duty-cycle threshold)
 
-Alert sensitivity prevents false alarms from unstable or fluttering sensors by measuring the duty cycle of the active signal within a moving time window.
+Alert sensitivity prevents false alarms from unstable or fluttering sensors. It measures how much of the sensor signal is active during a moving time window.
 
-* **Custom Sensitivity**: Instead of triggering immediately on a brief contact state change, the system measures what percentage of time the sensor remains active during a sliding time window.
-  * **Time Window**: The rolling duration (in seconds) over which the sensor state is monitored.
-  * **Threshold Percentage**: The minimum active time percentage (0–100%) required to activate the syren.
+* **Custom sensitivity**: Replaces immediate triggering with a sliding-window measurement.
+* **Monitoring period**: Rolling duration in seconds over which sensor activity is measured.
+* **Monitoring threshold**: Minimum active percentage (0–100%) required to start an alert.
 
 > **Formula:**
-> 
-> **Active Ratio (%) = (Total Active Time in Window / Time Window Duration) * 100**
-> 
-> The syren triggers when **Active Ratio (%) > Threshold (%)**.
+>
+> **Active ratio (%) = (Total active time in window / Window duration) × 100**
+>
+> An alert starts when the active ratio is **greater than or equal to** the threshold.
 
-#### Practical Example
+### Practical example
 
-If the **Time Window** is set to **10 seconds** and the **Threshold** is **40%**:
+With a **10-second** monitoring period and a **40%** threshold:
 
-* A brief 1-second glitch accounts for 10% active time (less than 40%) -> **No alarm triggered**.
-* If the sensor flickers or stays closed for a total of **5 seconds** out of 10 seconds (50% active time, which exceeds 40%) -> **Syren triggers**.
+* A 1-second glitch is 10% active: no alert.
+* A sensor active for 5 seconds out of 10 is 50% active: an alert starts.
 
 ```text
-                  |<----- Sliding Window (10s) ------------->|
+                |<----- Sliding window (10 s) ----->|
 
-    Sensor [ High ]             |--|     |----|         |----|
-    Signal [ Low  ]_____________|  |_____|    |_________|    |
-                                (1s)      (2s)           (2s)
+Sensor active                   |--|   |----|   |----|
+Sensor inactive  _______________|  |___|    |___|    |
+                                (1s)     (2s)     (2s)
 
-    Active Time: 1s + 2s + 2s = 5s / 10s (Duty Cycle = 50%)
-    Threshold  : ------------ 40% Duty Cycle Line ------------
-
-    Result     : 50% > 40% Threshold  ===>  [ ALARM ACTIVATED ]
+Active time: 1 s + 2 s + 2 s = 5 s / 10 s = 50%
+Threshold: 40%
+Result: 50% >= 40%  ==> Alert starts
 ```
 
 !!! Note
-    **Sensor Override**: Individual sensor properties can override the global syren sensitivity settings. See [Sensor configuration](../sensors/).
+    Per-sensor sensitivity overrides the global setting when a sensor uses **Instant alert** or **Custom**. See [Edit sensor](sensors.md#edit-sensor).
 
-### Test syren
+## Test syren
 
-The "Test" button will sound the syren for 5 seconds. This is useful for testing the syren.
+The **Test** button sounds the syren for 5 seconds. Changes must be saved before they can be tested.
+
+Configuration changes and testing require the monitoring system to be in the **Ready** state.
+
+## Related pages
+
+- [Sensors](sensors.md): Override the system sensitivity or syren behavior for an individual sensor.
+- [Notifications](notifications.md): Configure SMS, email, GSM, or other alert notifications.
+- [Outputs](outputs.md): Understand why `GO-/+` is reserved for the system syren.
