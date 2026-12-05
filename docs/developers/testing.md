@@ -8,10 +8,24 @@ sudo systemctl status argus_server argus_monitor nginx
 
 ## Sensors and relays
 
-After ssh to the argus user:
+After connecting with SSH as the `argus` user, run the test for the installed
+board version.
+
+### V3 board
+
 ```bash
-> cd server
-> sudo python src/tester.py sensor
+sudo argus-tester sensor --board-version 3
+sudo argus-tester output --board-version 3
+sudo argus-tester power --board-version 3
+sudo argus-tester keypad --board-version 3
+```
+
+### V2 board
+
+The following sample output is from a V2 board:
+
+```console
+$ sudo argus-tester sensor --board-version 2
 Creating sensor adapter for GPIO pin: 19
 Creating sensor adapter for GPIO pin: 20
 Creating sensor adapter for GPIO pin: 26
@@ -36,9 +50,10 @@ Values: ['1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '
 Values: ['1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
 Values: ['1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
 Values: ['1', '1', '0', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1']
+```
 
-
-> sudo python src/tester.py relay
+```console
+$ sudo argus-tester output --board-version 2
 Relay adapter setup finished
 Control relay 0 to 1, [1, 0, 0, 0, 0, 0, 0, 0]
 Control relay 1 to 1, [1, 1, 0, 0, 0, 0, 0, 0]
