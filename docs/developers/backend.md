@@ -99,7 +99,7 @@ task start:nginx
 
 ```bash
 # go to the arpi_management project
-pipenv run ./install.py -e install server --prepare --bootstrap --deploy --restart
+pipenv run ./install.py --env install server --prepare --bootstrap --deploy --restart
 ```
 
 ## Starting the backend services in production mode

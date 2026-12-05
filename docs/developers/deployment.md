@@ -26,7 +26,7 @@ cp install/install.yaml install/test.yaml
 2. Update the configuration in the file.
 3. Use the new file.
 ```bash
-pipenv run ./install.py -e test {component}
+pipenv run ./install.py --env test {component}
 ```
 The '-e' argument will select the new configuration file.
 
@@ -36,10 +36,10 @@ Configuration file name template: `install/<environment>.yaml`
 
 ```bash
 # deploy the backend package
-pipenv run ./install.py -e test server --deploy
+pipenv run ./install.py --env test server --deploy
 
 # deploy the web application
-pipenv run ./install.py -e test webapplication
+pipenv run ./install.py --env test webapplication
 ```
 
 The server installer supports several deployment options:
@@ -52,12 +52,12 @@ The server installer supports several deployment options:
 
 ```bash
 # prepare, bootstrap, deploy, and restart
-pipenv run ./install.py -e test server \
+pipenv run ./install.py --env test server \
     --prepare --bootstrap --deploy --restart
 ```
 
 ```bash
 # clean installation with deployment and restart
-pipenv run ./install.py -e test server \
+pipenv run ./install.py --env test server \
     --prepare --bootstrap --deploy --clean-install --restart
 ```

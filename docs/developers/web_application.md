@@ -77,7 +77,7 @@ ng build --configuration=production --localize
 Deploying to Raspberry:
 ```bash
 # go to the arpi_management project
-pipenv run ./install.py -e install webapplication
+pipenv run ./install.py --env install webapplication
 ```
 
 Running on Raspberry:

@@ -33,7 +33,7 @@ sudo argus-status system database service
 
 ### argus-certbot
 
-```bash
+```console
 usage: argus-certbot [-h] [-g | -r | -d] [-v]
 
 Update the system using certificates, or manage the certificate
@@ -58,7 +58,7 @@ argus-certbot --delete
 
 ### argus-clock
 
-```bash
+```console
 usage: argus-clock [-h] [-s] [-v]
 
 List or synchronize system clock with HW clock or NTP server
@@ -80,7 +80,7 @@ argus-clock --sync
 
 ### argus-data
 
-```bash
+```console
 usage: argus-data [-h] [-d] [-c environment] [-v]
 
 options:
@@ -103,7 +103,7 @@ argus-data --delete --create test_with_v3
 
 ### argus-dyndns
 
-```bash
+```console
 usage: argus-dyndns [-h] [-v] [-f]
 
 Update IP address at DNS provider
@@ -125,7 +125,7 @@ argus-dyndns --force
 
 ### argus-hash
 
-```bash
+```console
 usage: argus-hash [-h] [-c] [input]
 
 Hash text to database format
@@ -149,7 +149,7 @@ argus-hash --check
 
 ### argus-secret
 
-```bash
+```console
 usage: argus-secret [-h] [--type {rest,mcp}]
 
 Manage secrets for ArPI server.
@@ -172,7 +172,7 @@ argus-secret --type mcp
 
 Starts the Textual-based interactive simulator UI.
 
-```bash
+```console
 usage: argus-simulator
 ```
 
@@ -186,7 +186,7 @@ argus-simulator
 
 ### argus-ssh-keymanager
 
-```bash
+```console
 usage: argus-ssh-keymanager [-h] [--key_type KEY_TYPE] --key_name KEY_NAME
                             [--passphrase PASSPHRASE] [--public_key PUBLIC_KEY] [-v]
                             {generate,set,remove}
@@ -217,7 +217,7 @@ argus-ssh-keymanager remove --key_name laptop
 
 ### argus-ssh-service
 
-```bash
+```console
 usage: argus-ssh-service [-h] [--enable-ssh] [--disable-ssh]
                          [--allow-local-networks] [--allow-any-networks]
                          [--get-local-ip] [--enable-password] [--disable-password] [-v]
@@ -259,7 +259,7 @@ sudo systemctl disable ssh
 
 ### argus-tester
 
-```bash
+```console
 usage: argus-tester [-h] [-v] [-b {2,3}] {sensor,power,output,keypad}
 
 Testing script for adapters which control the hardware components
@@ -293,7 +293,7 @@ sudo systemctl stop argus_monitor
 
 ### argus-user
 
-```bash
+```console
 usage: argus-user [-h] [-l] [-r REGISTRATION_CODE] [-a ACCESS_CODE] [-u USER] [-e EXPIRY]
 
 Update the given user with a new registration or access code.
@@ -321,7 +321,7 @@ argus-user --user 2 --access-code 1234
 
 ### argus-upgrade
 
-```bash
+```console
 usage: argus-upgrade [-h] [--prerelease] [--board-version BOARD_VERSION] [--use-simulator]
 
 options:

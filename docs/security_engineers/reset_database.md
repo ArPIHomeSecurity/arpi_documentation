@@ -5,7 +5,7 @@ deleting the current content and creating a predefined data set.
 The `delete` function is used to clean up the database.
 It removes all data from the database.
 
-```bash
+```console
 $ argus-data --delete
 Clean up database...
  - Clear table disarm
@@ -28,7 +28,7 @@ Database is empty
 
 ## Create new environment
 The `create` function is used to create a new environment in the database.
-```bash
+```console
 $ argus-data --create prod
 Creating 'prod' environment...
  - Created admin user

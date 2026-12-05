@@ -76,12 +76,12 @@ deployment:
     # activate the python virtual environment
     pipenv shell
     # prepare, install, and bootstrap the backend
-    ./install.py -e install server --prepare --bootstrap --deploy
+    ./install.py --env install server --prepare --bootstrap --deploy
     ```
 4. Before this step you will need to [build the web application for production mode](web_application.md#production_1)!
     ```bash
     # install the frontend
-    ./install.py -e install webapplication
+    ./install.py --env install webapplication
     ```
 5. You can access the web application https://arpi.local  
     * Default registration code for admin: `ABCD1234`

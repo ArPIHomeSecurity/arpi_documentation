@@ -88,17 +88,17 @@ sudo minicom -D /dev/ttyAMA0 --baudrate 9600
 You can turn on the local echo to see your commands: CTRL+A-Z-E
 
 Setting the PIN code:
-```
+```console
 AT+CPIN="1234”
 ```
 
 Testing PIN code:
-```
+```console
 AT+CPIN?
 ```
 
 Sending SMS:
-```
+```console
 AT+CMGF=1
 OK
 AT+CMGS="+31628870634"
@@ -110,15 +110,15 @@ OK
 ## RTC
 
 
-```bash
-> lsmod | grep ds1307     
+```console
+$ lsmod | grep ds1307
 rtc_ds1307             28672  0
 
-> ls -lah /dev/i2c* 
+$ ls -lah /dev/i2c*
 crw-rw---- 1 root i2c 89, 1 Sep 21 15:32 /dev/i2c-1
 crw-rw---- 1 root i2c 89, 2 Sep 21 15:32 /dev/i2c-2
 
-> sudo i2cdetect -y 1     
+$ sudo i2cdetect -y 1
      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
 00:                         -- -- -- -- -- -- -- -- 
 10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 

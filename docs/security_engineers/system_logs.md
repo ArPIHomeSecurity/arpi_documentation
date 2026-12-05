@@ -5,7 +5,7 @@ The different services will generate the logs into systemd. The logs can be inve
 ## Monitoring
 
 
-```bash
+```console
 $ sudo journalctl -fu argus_monitor
 -- Journal begins at Sat 2023-07-22 09:17:02 CEST. --
 Sep 23 17:36:15 arpi-test.local python3[22577]: 2023-09-23 17:36:15,045-[   Monitor|  Monitor]  INFO: Monitoring stopped
@@ -30,8 +30,8 @@ Sep 23 17:36:21 arpi-test.local python3[22958]: 2023-09-23 17:36:21,097-[       
 
 ## Server
 
-```bash
-$ sudo journalctl -fu argus_server 
+```console
+$ sudo journalctl -fu argus_server
 -- Journal begins at Sat 2023-07-22 09:17:02 CEST. --
 Sep 21 15:32:26 arpi-test.local python3[434]: [2023-09-21 15:32:26 +0200] [434] [INFO] Shutting down: Master
 Sep 21 15:32:27 arpi-test.local systemd[1]: argus_server.service: Succeeded.
@@ -56,8 +56,8 @@ sudo journalctl -fu argus_mcp
 
 ## Dyndns service
 
-```bash
-$ sudo journalctl -ft argus_dyndns    
+```console
+$ sudo journalctl -ft argus_dyndns
 -- Journal begins at Sat 2023-07-22 09:17:02 CEST. --
 Sep 23 17:25:04 arpi-test.local argus_dyndns[22751]: 2023-09-23 17:25:04,963 No IP update necessary
 Sep 23 17:30:04 arpi-test.local argus_dyndns[22803]: 2023-09-23 17:30:04,759 Update dynamics DNS provider with options: {'username': 'user@email.com', 'hostname': 'arpi-test.dynamic-dns.net', 'provider': 'noip', 'restrict_host': '', 'force': False}
@@ -74,7 +74,7 @@ Sep 23 17:40:06 arpi-test.local argus_dyndns[22997]: 2023-09-23 17:40:06,040 No 
 ## Certbot
 
 Service logs:
-```bash
+```console
 $ sudo journalctl -ft argus_certbot
 -- Journal begins at Sat 2023-07-22 09:17:02 CEST. --
 Sep 23 16:00:04 arpi-test.local argus_certbot[22094]: 2023-09-23 16:00:04,835 Certbot certificate exists
@@ -90,8 +90,8 @@ Sep 23 17:00:09 arpi-test.local argus_certbot[22534]: 2023-09-23 17:00:09,812 Us
 ```
 
 Letsencrypt logs:
-```bash
-➜  server sudo tail -f /var/log/letsencrypt/letsencrypt.log          
+```console
+$ sudo tail -f /var/log/letsencrypt/letsencrypt.log
 2023-09-23 17:00:09,360:DEBUG:certbot.ocsp:OCSP certificate status for /etc/letsencrypt/archive/arpi/cert2.pem is: OCSPCertStatus.GOOD
 2023-09-23 17:00:09,405:INFO:certbot._internal.renewal:Cert not yet due for renewal
 2023-09-23 17:00:09,408:DEBUG:certbot._internal.plugins.selection:Requested authenticator webroot and installer None
