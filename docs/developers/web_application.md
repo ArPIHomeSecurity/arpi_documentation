@@ -2,10 +2,10 @@ The user interface is built with modern web technologies providing a responsive,
 
 ## Technology Stack
 
-- **Angular 18.x** - Modern TypeScript-based frontend framework
+- **Angular 22.x** - Modern TypeScript-based frontend framework
 - **Angular Material** - Material Design component library  
 - **Ionic Framework** - Cross-platform mobile development
-- **Capacitor** - Native mobile app capabilities
+- **Capacitor 8** - Native mobile app capabilities
 - **RxJS** - Reactive programming for real-time updates
 - **Socket.IO Client** - Real-time bidirectional communication
 - **Angular i18n** - Internationalization support
@@ -32,6 +32,16 @@ The source code of the backend system: [arpi_webapplication](https://github.com/
 It is a sub-module of the arpi_management project: [arpi_management](https://github.com/ArPIHomeSecurity/arpi_management.git)
 
 You find how to get the source code [here](index.md#getting-the-code)!
+
+## Prerequisites
+
+Use a supported Node.js release from `package.json`; Node.js 24.15+ is recommended.
+Install the locked dependency versions before development or build commands:
+
+```bash
+cd webapplication
+npm ci
+```
 
 ## Normal mode
 
@@ -67,7 +77,7 @@ ng build --configuration=production --localize
 Deploying to Raspberry:
 ```bash
 # go to the arpi_management project
-pipenv run ./install.py -vpe prod webapplication
+pipenv run ./install.py -e install webapplication
 ```
 
 Running on Raspberry:
