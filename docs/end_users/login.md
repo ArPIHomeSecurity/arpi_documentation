@@ -1,7 +1,7 @@
 # Login - <img src="https://img.shields.io/badge/Access-User-orange?style=square">
 
 Users can login on registered devices. See [registering devices](register.md).
-The access code contains only numbers and the minimum length is 4.
+The access code contains 4–12 digits.
 After you login you can control the security system.
 
 !!! info
@@ -10,4 +10,5 @@ After you login you can control the security system.
 !!! info
     Later you should be able to disarm the system when login in the same step.
 
-If you don't have your access code an administrator can create a [new password](users.md) for you.
+If you don't have your access code, an administrator can set a
+[new access code](users.md) for you.
