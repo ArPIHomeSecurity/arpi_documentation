@@ -5,8 +5,8 @@ the screen. The deployed services are executed with [`systemd`](https://systemd.
 
 ## Backend 
 
-The components of the backend system send the logs into different loggers.
-You can change the logging levels in the `constans.py`.
+The backend components send logs through module-specific loggers.
+You can change the monitor logging levels in `server/src/utils/constants.py`.
 
 ```python
 LOGGING_MODULES = [
@@ -31,8 +31,12 @@ LOGGING_MODULES = [
 By default everything is configured to send only the `INFO` messages. If you want to get more detailed logging of a
 component change it to `DEBUG` level.
 
+The custom `TRACE` level provides even more detail for in-depth troubleshooting.
+
 !!! warning
-    `DEBUG` level logs can be very verbose depending on the component.
+    `DEBUG` logs can be verbose depending on the component. `TRACE` logs are
+    significantly more verbose and should be enabled only while investigating
+    a specific issue.
 
 
 ## Server
@@ -40,3 +44,24 @@ component change it to `DEBUG` level.
 The server component is a simple Flask application. It uses the default Flask logger. In local development mode the
 default log level is `DEBUG`. In the deployed service the default log level is `INFO` and you can change it in the
 systemd service file (/etc/systemd/system/argus_server.service).
+
+## Development
+
+All services write to standard output, so start each backend component in its own
+terminal to inspect its logs:
+
+```bash
+task start:server
+task start:monitor
+task start:mcp
+```
+
+## Deployed services
+
+Use `journalctl` to inspect each systemd service:
+
+```bash
+sudo journalctl -fu argus_server
+sudo journalctl -fu argus_monitor
+sudo journalctl -fu argus_mcp
+```
