@@ -8,9 +8,15 @@ ssh -i arpi_rsa argus@arpi.local
 ```
 
 2. Generate new registration code hash
-```bash
-cd server
+```console
 # generate hashed value
-./src/hash.py ABCD1234
-a02910754569e36ad9209a1ca9b3358ff947ebb26c9c8f8006d617090cf56db3
+$ argus-hash ABCD1234
+SHA256 hash: 1635c8525afbae58c37bede3c9440844e9143727cc7c160bed665ec378d8a262
+BCrypt hash: $2b$...
+```
+
+To check whether the database uses the current bcrypt hash format:
+
+```bash
+argus-hash --check
 ```
