@@ -16,10 +16,11 @@ On this page we describe the function that admins and users can use similarly.
 You can login to the security system with a registered user on a registered device.
 Use the access code of the user to login the system.
 
-Accepted access code format: any digits with at least 4 length
+Accepted access code format: 4–12 digits.
 
-!!! todo
-    Define the default access code of admin after first install.
+!!! warning
+    The default administrator access code is `1234`. Change it immediately
+    after the first login.
 
 ### Arm/disarm
 
