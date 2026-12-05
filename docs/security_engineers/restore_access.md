@@ -8,21 +8,18 @@ ssh -i arpi_rsa argus@arpi.local
 ```
 
 2. Generate new registration code hash
-```bash
-$ cd server
-
+```console
 # list users
-$ ./src/update_user.py -l
+$ argus-user --list
 Users:
-ID: 33774305 = Administrator (admin):
+User Administrator(33774305) (admin)
 
 # generate code for the user with id 33774305
-$ ./src/new_registration_code.py -u 33774305 -r AB12
+$ argus-user --user 33774305 --registration-code AB12
 User doesn't have registration code
 
 ------------------------------
-Code generated for user (id: 33774305): Administrator
-New registration code: AB12
+Code generated for user (id: 33774305, name: Administrator): AB12
 The code never expires
 ```
 
