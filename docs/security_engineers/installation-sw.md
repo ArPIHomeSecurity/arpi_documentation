@@ -5,7 +5,7 @@
 Download ready-to-use Raspberry Pi images with ArPI pre-installed from our GitHub releases.
 
 !!! note "What You'll need"
-    - SD card (4GB or larger) + SD Card reader
+    - Reliable SD card (8 GB or larger) + SD Card reader
     - Basic knowledge of using SSH
 
 ### Quick Installation Steps
