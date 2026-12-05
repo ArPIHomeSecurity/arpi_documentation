@@ -46,6 +46,14 @@ Sep 21 15:32:49 arpi-test.local python3[486]: [2023-09-21 15:32:49 +0200] [486] 
 Sep 21 15:32:49 arpi-test.local python3[487]: [2023-09-21 15:32:49 +0200] [487] [INFO] Booting worker with pid: 487
 ```
 
+## MCP server
+
+Inspect the AI-agent interface service with:
+
+```bash
+sudo journalctl -fu argus_mcp
+```
+
 ## Dyndns service
 
 ```bash
