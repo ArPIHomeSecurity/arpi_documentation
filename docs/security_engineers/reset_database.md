@@ -1,12 +1,12 @@
-There is a tool for manipulating the database. It is located in the `src` directory and
-is called `data.py`. It has two main functions: `create` and `delete`.
+The installed `argus-data` command manages the database content. It supports
+deleting the current content and creating a predefined data set.
 
 ## Clean up database
 The `delete` function is used to clean up the database.
 It removes all data from the database.
 
 ```bash
-➜  server ./src/data.py -d
+$ argus-data --delete
 Clean up database...
  - Clear table disarm
  - Clear table arm_sensor
@@ -29,7 +29,7 @@ Database is empty
 ## Create new environment
 The `create` function is used to create a new environment in the database.
 ```bash
-➜  server ./src/data.py -c prod
+$ argus-data --create prod
 Creating 'prod' environment...
  - Created admin user
  - Created sensor types
@@ -42,5 +42,7 @@ There are different environments prepared:
 
 - `prod` - production environment
 - `live_01` - live environment
-- `test_01` - test environment
+- `test_with_v3` - V3 board test environment
+- `test_with_v2` - V2 board test environment
+- `admin_registration` - administrator registration environment
 
