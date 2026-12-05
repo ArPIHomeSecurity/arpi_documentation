@@ -72,22 +72,21 @@ deployment:
 ```
 
 3. Install the ArPI components with the management project from your development host (not the Raspberry PI).
-    ```
+    ```bash
     # activate the python virtual environment
     pipenv shell
-    # install the backend
-    ./install.py server --prepare --bootstrap --deploy
+    # prepare, install, and bootstrap the backend
+    ./install.py -e install server --prepare --bootstrap --deploy
     ```
 4. Before this step you will need to [build the web application for production mode](web_application.md#production_1)!
-    ```
+    ```bash
     # install the frontend
-    ./install.py webapplication
+    ./install.py -e install webapplication
     ```
 5. You can access the web application https://arpi.local  
     * Default registration code for admin: `ABCD1234`
     * Default access code: `1234`
 
 !!! note
-    You can find the default production settings: [Project folder]/server/src/data.py => def env_prod()
-    
-    See on [Github](https://github.com/ArPIHomeSecurity/arpi_server/blob/master/src/data.py#L40)
+    The installed backend commands and packaged data sets are defined by the
+    [arpi_server project](https://github.com/ArPIHomeSecurity/arpi_server).
