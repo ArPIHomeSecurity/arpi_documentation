@@ -9,6 +9,26 @@ ssh argus@arpi.local
 
 Commands are installed in `~/.local/bin` and can be run directly as `argus-*` commands.
 
+## Installation status
+
+### argus-status
+
+Checks the installed system, hardware, database, nginx, MQTT, certificate, and
+service components. Run it with root privileges:
+
+```console
+$ sudo argus-status
+
+Status for system:
+  ...
+```
+
+You can limit the check to specific components:
+
+```bash
+sudo argus-status system database service
+```
+
 ## Certificate management 
 
 ### argus-certbot
