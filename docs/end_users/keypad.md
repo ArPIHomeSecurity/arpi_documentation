@@ -14,7 +14,7 @@ Changes require the monitoring system to be in the **Ready** state.
 
 ## Wiegand operation
 
-* Enter a user's four-digit access code to disarm the system.
+* Enter a user's 4–12 digit access code to disarm the system.
 * Present a registered card to disarm an armed system.
 * Press `#1` to arm away.
 * Press `#2` to arm stay.
