@@ -24,7 +24,7 @@ For local development, you can run the simulator directly from the source code.
 This helps to quickly test changes without needing to deploy them.
 ```bash
 # navigate to the server directory and run the simulator
-pipenv run start-simulator
+task start:simulator
 ```
 
 For more  details how to use the development environment, see the [Backend](backend.md) and
@@ -36,11 +36,8 @@ For more  details how to use the development environment, see the [Backend](back
 # Connect to your ArPI device (Raspberry Pi)
 ssh argus@arpi.local
 
-# Navigate to the server directory
-cd /home/argus/server
-
-# Run the simulator directly
-./src/simulator.py
+# Run the installed simulator command
+argus-simulator
 ```
 
 This helps to test changes on a Raspberry PI without the adapter board.
