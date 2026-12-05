@@ -95,7 +95,7 @@ the system clock on reboot (arpi_management/arpi_server/etc/cron/hwclock).
 
 ### GSM module
 
-The software is configured to work with a GSM module (tested with SIM900A) on serial port /dev/ttyAMA0 9600 Baud.
+The software is configured to work with a GSM module (tested with SIM900) on serial port /dev/ttyAMA0 9600 Baud.
 The console on serial port is disabled.
 
 ### NoIP

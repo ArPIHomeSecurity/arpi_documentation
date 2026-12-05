@@ -188,7 +188,7 @@ erDiagram
     MONITOR }|--|| GPIO : RPi-GPIO
     
     GSM-MODULE {
-        type SIM900A
+        type SIM900
         device path "/dev/ttyAMA0"
         baud value "9600"
     }
