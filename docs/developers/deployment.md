@@ -30,31 +30,34 @@ pipenv run ./install.py -e test {component}
 ```
 The '-e' argument will select the new configuration file.
 
-Configuration file name template: 'install/[.< environment >].yaml'
+Configuration file name template: `install/<environment>.yaml`
 
 ## Deploying components
 
 ```bash
-# deploying
-pipenv run ./install.py server
-pipenv run ./install.py monitor
-pipenv run ./install.py database
-pipenv run ./install.py webapplication
+# deploy the backend package
+pipenv run ./install.py -e test server --deploy
+
+# deploy the web application
+pipenv run ./install.py -e test webapplication
 ```
 
-The install script has different option for deploying the components.
+The server installer supports several deployment options:
 
-1. Restarting the component after deployment
-2. Updating the python virtual environment of server and monitoring components
+1. Prepare the required Python tools
+2. Bootstrap the backend environment
+3. Deploy the backend package
+4. Perform a clean database installation
+5. Restart the dependent services
 
 ```bash
-# deploying and restart
-pipenv run ./install.py -r server
-pipenv run ./install.py -r monitor
+# prepare, bootstrap, deploy, and restart
+pipenv run ./install.py -e test server \
+    --prepare --bootstrap --deploy --restart
 ```
 
 ```bash
-# deploying, update (python virtual environment) and restart
-pipenv run ./install.py -ur server
-pipenv run ./install.py -ur monitor
+# clean installation with deployment and restart
+pipenv run ./install.py -e test server \
+    --prepare --bootstrap --deploy --clean-install --restart
 ```
