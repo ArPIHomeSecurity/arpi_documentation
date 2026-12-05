@@ -11,3 +11,11 @@ body {
 .injected {
     font-size: initial;
 }
+
+.md-typeset .grid.cards.single-column {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.md-typeset .grid.cards.single-column > ul > li > p:first-child {
+    color: var(--md-primary-fg-color);
+}

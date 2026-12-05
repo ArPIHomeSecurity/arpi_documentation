@@ -4,47 +4,62 @@ ArPI is a Raspberry Pi-based home security system designed for modern smart home
 
 ## Project Overview
 
-ArPI transforms traditional security systems by replacing outdated control panels with a modern,
-connected solution while preserving existing wiring and sensors.
+ArPI upgrades traditional wired alarm systems with a modern, connected control platform
+while preserving existing wiring and sensors. It combines local monitoring, secure remote
+access, flexible notifications, home automation, and optional Zigbee wireless sensors in
+one Raspberry Pi-based system.
 
 ### Key Features
 
-- ✅ **Flexible Arming** - Arm the complete system or individual
-  [areas](end_users/areas.md), with separate away and stay behavior
-- ✅ **Wired and Zigbee Sensors** - Reuse existing security wiring or connect supported
-  Zigbee devices through configurable [sensor bindings](end_users/sensors.md#binding)
-- ✅ **Configurable Detection** - Use presets or custom monitoring periods and thresholds
-  to balance responsiveness and reliability in the
-  [sensor configuration](end_users/sensors.md#sensitivity)
-- ✅ **Entry, Exit, and Alert Delays** - Define sensor behavior for every system state
-  with flexible [zones](end_users/zones.md)
-- ✅ **Secure User Management** - Assign user or administrator roles, access codes,
-  Wiegand cards, SSH keys, and individual MCP tokens from the
-  [Users page](end_users/users.md)
-- ✅ **Remote Access** - Use the responsive web interface from a local network or
-  securely through a configured [Dynamic DNS hostname](end_users/network.md#dynamic-dns)
-- ✅ **Smart Notifications** - Subscribe email, SMS, and voice-call recipients to
-  alarms, power outages, and network connectivity events in
-  [Notifications](end_users/notifications.md#subscriptions)
-- ✅ **SMS Commands** - Arm away, arm stay, or disarm by SMS, with optional phone-number
-  and access-code checks in [Notifications](end_users/notifications.md#sms-commands)
-- ✅ **Programmable Outputs** - Control external devices with area, system, or manual
-  button triggers, delays, and automatic durations on the
-  [Outputs page](end_users/outputs.md)
-- ✅ **GSM Communication** - Send SMS messages and voice calls without depending on an
-  internet connection through the [GSM configuration](end_users/notifications.md#gsm)
-- ✅ **Home Automation** - Publish system state and control ArPI through the internal or
-  external [MQTT broker](end_users/network.md#mqtt)
-- ✅ **AI and MCP Integration** - Connect compatible MCP clients with permission-scoped
-  bearer tokens through the [MCP interface](end_users/network.md#mcp-access)
-- ✅ **Wiegand Keypad Support** - Arm or disarm with PIN codes and registered RFID cards
-  through a supported [keypad](end_users/keypad.md#wiegand-operation)
-- ✅ **Power and Time Monitoring** - Detect power outages and keep accurate time with
-  [NTP and an optional RTC](end_users/clock.md)
-- ✅ **Event History** - Review and filter arm, disarm, and alert events with sensor
-  timelines in [Events](end_users/events.md)
-- ✅ **Responsive Design** - Use the multi-language web interface on desktop or mobile,
-  with dark-mode support
+<div class="grid cards single-column" markdown>
+
+-   :material-shield-home: **Security and monitoring**
+
+    ---
+
+    - Arm the full system or individual [areas](end_users/areas.md).
+    - Connect wired and Zigbee devices through
+      [sensor bindings](end_users/sensors.md#binding).
+    - Fine-tune [detection sensitivity](end_users/sensors.md#sensitivity).
+    - Configure entry, exit, and alert behavior with [zones](end_users/zones.md).
+    - Monitor alarms with filterable [event timelines](end_users/events.md).
+
+-   :material-account-key: **Access and control**
+
+    ---
+
+    - Manage roles, access codes, RFID cards, and SSH keys in
+      [Users](end_users/users.md).
+    - Arm and disarm with a supported
+      [Wiegand keypad](end_users/keypad.md#wiegand-operation).
+    - Access ArPI locally or remotely through a
+      [Dynamic DNS hostname](end_users/network.md#dynamic-dns).
+    - Control external devices with configurable
+      [outputs](end_users/outputs.md).
+    - Use the responsive, multi-language interface with dark-mode support.
+
+-   :material-connection: **Connectivity and automation**
+
+    ---
+
+    - Publish state and control ArPI through an internal or external
+      [MQTT broker](end_users/network.md#mqtt).
+    - Connect permission-scoped AI clients through the
+      [MCP interface](end_users/network.md#mcp-access).
+    - Protect API access with individual MCP bearer tokens.
+    - Integrate ArPI with compatible home-automation platforms.
+
+-   :material-bell-ring: **Notifications and reliability**
+
+    ---
+
+    - Subscribe recipients to [email, SMS, and voice-call notifications](end_users/notifications.md#subscriptions).
+    - Send GSM alerts without an internet connection using the
+      [GSM configuration](end_users/notifications.md#gsm).
+    - Arm and disarm securely with [SMS commands](end_users/notifications.md#sms-commands).
+    - Detect outages and track [NTP and hardware time](end_users/clock.md).
+
+</div>
 
 ## Explore the Documentation
 
