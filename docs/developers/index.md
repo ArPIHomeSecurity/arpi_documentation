@@ -31,9 +31,11 @@ the ArPI Home security system with the server and the web application components
 ## Prerequisites for development
 
 ### Core Requirements
-* **Python 3.11+** - Backend development with modern async support
-* **Python pipenv** - Dependency management for server and management tools
-* **Node.js 18+** - Frontend development with latest LTS features
+* **Python 3.12+** - Backend development
+* **uv** - Python environment and dependency management
+* **Task** - Running the backend development commands
+* **Node.js 24.15+** - Frontend development
+* **npm** - Frontend dependency management
 * **Docker & Docker Compose** - Containerized development environment
 * **Git** - Version control with submodule support
 
@@ -57,29 +59,31 @@ sudo apt install \
 **Backend Environment (Python)**
 ```bash
 cd server
-pipenv install --dev
-pipenv shell
+task create:environment
 ```
 
 **Frontend Environment (Angular)**
 ```bash
 cd webapplication
-npm install --dev
-
-# Install Angular CLI globally if not present
-npm install -g @angular/cli@18
+npm ci
 ```
 
 **Database Environment (Docker)**
 ```bash
 cd server
-./scripts/start_database.sh
+task start:database
 ```
 
 **MQTT Environment (Docker)**
 ```bash
 cd server
-./scripts/start_mqtt.sh
+task start:mqtt
+```
+
+**Nginx Development Proxy (Docker)**
+```bash
+cd server
+task start:nginx
 ```
 
 
