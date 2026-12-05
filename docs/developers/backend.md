@@ -1,8 +1,9 @@
-The backend system has three major components:
+The backend system has four major components:
 
 1. **REST API Server** - Flask-based web server providing HTTP REST endpoints for system configuration and status
-2. **Monitor Service** - Core monitoring daemon handling hardware I/O, real-time clock, GSM communication, and system state management  
-3. **PostgreSQL Database** - Persistent storage for configurations, user data, alerts, and system logs
+2. **Monitor Service** - Core monitoring daemon handling hardware I/O, real-time clock, GSM communication, and system state management
+3. **MCP Server** - FastMCP interface for communication with AI agents
+4. **PostgreSQL Database** - Persistent storage for configurations, user data, alerts, and system logs
 
 
 ## Source code
@@ -21,6 +22,7 @@ erDiagram
   NGINX }|--|{ WEBAPP-SOURCE : "static files"
   NGINX }|--|| SERVER : "REST API"
   NGINX }|--|| MONITOR : SOCKET-IO
+  NGINX }|--|| MCP : SSE
   SERVER ||--|| MONITOR : IPC-SOCKET
   SERVER {
     type flask
@@ -29,6 +31,9 @@ erDiagram
   MONITOR {
     type python-threading
     server socket-io
+  }
+  MCP {
+    type fastmcp
   }
   SERVER }|--|| DATABASE : psycopg2
   DATABASE {
@@ -40,26 +45,26 @@ erDiagram
 
 | Connection | Development | Production |
 |------------|-------------|------------|
-| NGINX communication | 4200 | 80, 443 |
+| NGINX communication | 8000 | 80, 443 |
 | SERVER REST API | 8080 | file socket |
 | MONITOR socket-io | 8081 | 8081 |
+| MCP server | 7000 | 7000 |
 | DATABASE psycopg2 | 5432 | 5432 |
 
 ## Preparing the database for development
 
-When you want to run the system on your local machine you have to prepare the database content first.
-The database needs a password for the service user (called argus). You have to update the value 
-for DB_PASSWORD in server/etc/secrets.env.
+When you want to run the system on your local machine, prepare the development environment and
+review the database settings in `server/.env`.
 
 ```bash
+# go to the server folder
+cd server
+# create the virtual environment and install dependencies
+task create:environment
 # start the database
-./scripts/start_database.sh
-# prepare the users and tables
-pipenv run flask init-db
-pipenv run flask migrate
-pipenv run flask upgrade
+task start:database
 # prepare a configuration
-pipenv run src/data.py -d -c test_01
+uv run --env-file .env argus-data --delete --create test_with_v3
 ```
 
 ## Starting the backend services in development mode
@@ -70,26 +75,31 @@ You can run the backend services in development mode locally with mock adapters.
 # go to the server folder
 cd server
 # start the database
-./scripts/start_database.sh
+task start:database
 # start the REST API
-pipenv run flask run
-# or
-pipenv run start-server
+task start:server
 
 # in another terminal start the monitoring service
-pipenv run python -d -s -m monitor
-# or
-pipenv run start-monitor
+task start:monitor
+
+# optionally start the MCP server in a third terminal
+task start:mcp
 ```
 
-REST API is available on: http://localhost:8080
+The REST API is available at `http://localhost:8080`, the monitor service at
+`http://localhost:8081`, and the MCP server at `http://localhost:7000`.
+
+For development access through a reverse proxy, start the local nginx container:
+
+```bash
+task start:nginx
+```
 
 ## Deploying the backend services to Raspberry
 
 ```bash
 # go to the arpi_management project
-pipenv run ./install.py -vpe prod server
-pipenv run ./install.py -vpe prod monitor
+pipenv run ./install.py -e install server --prepare --bootstrap --deploy --restart
 ```
 
 ## Starting the backend services in production mode
@@ -98,5 +108,6 @@ On the Raspberry PI the backend services can be managed as systemd services.
 
 ```bash
 sudo systemctl start argus_server
+sudo systemctl start argus_mcp
 sudo systemctl start argus_monitor
 ```
