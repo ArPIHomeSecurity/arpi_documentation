@@ -96,6 +96,7 @@ nav:
             - Areas: end_users/areas.md
             - Zones: end_users/zones.md
             - Sensors: end_users/sensors.md
+            - Zigbee: end_users/zigbee.md
             - Outputs: end_users/outputs.md
             - Syren: end_users/syren.md
             - Keypad: end_users/keypad.md

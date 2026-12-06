@@ -59,4 +59,5 @@ Configuration changes normally require the **Ready** state. Existing sensors can
 
 - [Areas](areas.md): Configure which sensors are armed together.
 - [Zones](zones.md): Configure when assigned sensors alert and which delays apply.
+- [Zigbee](zigbee.md): View paired Zigbee devices and their linked sensors.
 - [Installing sensors](../security_engineers/installation-sensors.md): Check wiring, channel doubling, and EOL requirements.
