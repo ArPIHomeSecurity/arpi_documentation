@@ -29,6 +29,7 @@ extra_javascript:
 plugins:
   - search
   - glightbox
+  - mermaid2
   - llmstxt:
       markdown_description: Documentation for the ArPI Home Security System, including end-user, security engineering, and developer guides.
       sections:
@@ -62,7 +63,7 @@ markdown_extensions:
         custom_fences:
           - name: mermaid
             class: mermaid
-            format: !!python/name:pymdownx.superfences.fence_code_format
+            format: !!python/name:mermaid2.fence_mermaid_custom
     - pymdownx.emoji:
         emoji_index: !!python/name:material.extensions.emoji.twemoji
         emoji_generator: !!python/name:material.extensions.emoji.to_svg

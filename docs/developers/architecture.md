@@ -1,32 +1,12 @@
 <style>
 /* Custom styles for architecture page */
-.md-sidebar--primary,
-.md-sidebar--secondary {
-    display: none !important;
-}
-
-.md-main__inner {
-    margin: 0 !important;
-    max-width: none !important;
-}
-
-.md-content {
-    margin: 0 !important;
-    max-width: none !important;
-}
-
-.md-content__inner {
-    margin: 20px !important;
-}
-
 .architecture-nav {
     position: fixed;
     bottom: 20px;
-    left: 20px;
     right: 20px;
     z-index: 1000;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
 }
 
@@ -83,12 +63,8 @@
 
 @media (max-width: 768px) {
     .architecture-nav {
-        position: fixed;
         bottom: 10px;
-        left: 10px;
         right: 10px;
-        flex-direction: column;
-        gap: 10px;
     }
     
     .architecture-content {
@@ -97,124 +73,87 @@
         min-height: auto;
     }
     
-    .nav-button {
-        width: 100%;
-        text-align: center;
-    }
 }
 </style>
 
 <div class="architecture-nav">
-    <a href="../" class="nav-button">← Back to Developers</a>
     <button class="nav-button fullscreen-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
 </div>
 
-<div class="architecture-content" id="architectureContent">
+<div class="architecture-content" id="architectureContent" markdown="1">
+
+The diagrams separate client routing, backend data flow, and hardware and
+external integrations. Service bindings differ between development and
+production; the table below the backend diagram lists both.
+
+## Client request flow
 
 ```mermaid
-erDiagram
-    %% Client Layer
-    WEB-BROWSER ||--|| NGINX : "HTTPS/HTTP"
-    ANDROID-APP ||--|| NGINX : "HTTPS/HTTP"
-    
-    %% Web Infrastructure Layer
-    NGINX }|--|{ WEBAPP-SOURCE : "static files"
-    NGINX }|--|| SERVER : "REST API"
-    NGINX }|--|| MONITOR : SOCKET-IO
-    
-    %% Client Applications
-    WEB-BROWSER {
-        access external "https://app.arpi-security.info/"
-        access local "https://arpi.local"
-        access remote "https://your-dynamic-domain"
-    }
-    ANDROID-APP {
-        type mobile-client
-    }
-
-    HOME-AUTOMATION {
-        type home-automation
-
-    }
-
-    HOME-AUTOMATION }|--|| MQTT : "MQTT Protocol"
-    
-    %% Application Services Layer
-    SERVER ||--|| MONITOR : IPC-SOCKET
-    SERVER {
-        type service "systemd: argus_server"
-        source path "/home/arpi/server"
-        implementation python "flask"
-        port value "5000"
-    }
-    MONITOR {
-        type service "systemd: argus_monitor"
-        source path "/home/arpi/server"
-        implementation python "threading"
-        server socket-io
-        port value "8081"
-    }
-    
-    %% Data Storage Layer
-    MONITOR }|--|| DATABASE : psycopg2
-    SERVER }|--|| DATABASE : psycopg2
-    DATABASE {
-        type postgresql
-        port value "5432"
-    }
-    
-    %% Web Presentation Layer
-    NGINX {
-        type reverse-proxy
-        port value "80-443"
-    }
-    WEBAPP-SOURCE {
-        type angular
-        source path "/home/arpi/webapplication"
-    }
-    
-    %% Communication Layer
-    MONITOR }|--|| MQTT : "paho-mqtt"
-    SERVER }|--|| MQTT : "paho-mqtt"
-    MQTT {
-        type mosquitto
-        port value "1883"
-        encryption value "TLS/SSL"
-    }
-    
-    %% Hardware Interface Layer
-    MONITOR }|--|| GSM-MODULE : serial
-    MONITOR }|--|| HW-CLOCK : i2c
-    MONITOR }|--|| GPIO : RPi-GPIO
-    
-    GSM-MODULE {
-        type SIM900
-        device path "/dev/ttyAMA0"
-        baud value "9600"
-    }
-    HW-CLOCK {
-        type DS1307
-        device path "/dev/i2c-1"
-    }
-    GPIO {
-        type raspberry-pi
-        sensors wired "NC/NO contacts"
-        outputs wired "Relays, siren, keypad"
-    }
-    
-    %% External Services Layer
-    SERVER }|--|| SSL-CERT : ssl-certificates
-    SERVER }|--|| DYNAMIC-DNS : "ddns-client"
-    
-    SSL-CERT {
-        type cron-job "argus_certbot"
-        service external "Let's Encrypt, Certbot"
-    }
-    DYNAMIC-DNS {
-        type cron-job "argus_dyndns"
-        service external "noip, duckdns, dyndns"
-    }
+flowchart LR
+    Browser["Web browser"] -->|HTTPS| Nginx["Nginx reverse proxy"]
+    Android["Android app"] -->|HTTPS| Nginx
+    Nginx -->|Static files| WebApp["Angular app"]
+    Nginx -->|/api/| API["REST API"]
+    Nginx -->|/socket.io/| Monitor["Monitor"]
+    Nginx -->|/mcp| MCP["MCP server"]
 ```
+
+| Client access | Address |
+|---|---|
+| Public web application | `https://app.arpi-security.info/` |
+| Local device | `https://arpi.local` |
+| Remote device | Configured Dynamic DNS hostname |
+
+## Backend services and data
+
+```mermaid
+flowchart LR
+    API["REST API"] <-->|IPC socket| Monitor["Monitor and Socket.IO"]
+    API -->|psycopg2| Database[("PostgreSQL")]
+    Monitor -->|psycopg2| Database
+```
+
+The backend runs from `/home/arpi/server`; Nginx serves the Angular files from
+`/home/arpi/webapplication`. The REST API (`argus_server`) uses Flask; the
+monitor (`argus_monitor`) handles system behavior and Socket.IO. The separate
+MCP endpoint is provided by FastMCP (`argus_mcp`) and routed by Nginx at `/mcp`.
+
+| Component | Development | Production |
+|---|---|---|
+| Nginx reverse proxy | HTTPS on port `8000` | HTTP on `80`, HTTPS on `443` |
+| REST API (`argus_server`) | TCP `0.0.0.0:8080` | Unix socket `/run/argus/argus_server.sock` |
+| Monitor (`argus_monitor`) | TCP `0.0.0.0:8081` | `localhost:8081` |
+| MCP (`argus_mcp`) | TCP `0.0.0.0:7000` | Unix socket `/run/argus/argus_mcp.sock` |
+| PostgreSQL | Port `5432` | Port `5432` |
+
+## Hardware and external integrations
+
+```mermaid
+flowchart TB
+    Monitor["Monitor service"] --> GPIO["GPIO"]
+    Monitor --> GSM["GSM"]
+    Monitor --> RTC["RTC"]
+    Monitor -. in-process .-> ZHA["ZHA gateway"]
+    ZHA -->|Serial| Coordinator["Zigbee coordinator"]
+    Coordinator -->|Zigbee radio| Devices["Zigbee devices"]
+
+    Server["REST API"] -->|Paho MQTT| Broker["MQTT broker"]
+    Monitor -->|Paho MQTT| Broker
+    Automation["Home automation"] -->|MQTT| Broker
+```
+
+The ZHA gateway runs inside the monitor service. Hardware and integration
+details:
+
+| Component | Details |
+|---|---|
+| GPIO | Raspberry Pi; NC/NO sensor inputs; relay, siren, and keypad outputs |
+| GSM | SIM900; `/dev/ttyAMA0`; 9600 baud |
+| Hardware clock | DS1307; `/dev/i2c-1` |
+| Zigbee | Configurable serial coordinator; default `/dev/ttyUSB0` at 115200 baud |
+| MQTT | Mosquitto; port `1883`; Paho clients; TLS when configured |
+| Certificates | `argus_certbot` renews certificates through Let's Encrypt |
+| Dynamic DNS | `argus_dyndns`; supports No-IP, Duck DNS, and DynDNS |
 
 </div>
 
