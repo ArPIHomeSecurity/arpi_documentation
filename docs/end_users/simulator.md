@@ -53,7 +53,7 @@ Once connected via SSH, enable the simulator mode:
 
 ## Connect to Web Interface and Configure System
 
-1. Open your web browser and navigate to: `http://arpi.local`
+1. Open your web browser and navigate to: `https://arpi.local`
 2. Register your device and log in. For details, see:
     - [Registering Your Device](register.md)
     - [Logging In](login.md)

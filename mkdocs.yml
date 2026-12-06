@@ -34,6 +34,8 @@ plugins:
       sections:
         Project overview:
           - index.md
+          - project-overview.md
+          - system-requirements.md
         End-user guide:
           - end_users/*.md
         Security engineering:
@@ -72,7 +74,11 @@ watch:
   - includes
 
 nav:
-    - Home: index.md
+    - Home:
+        - Overview: index.md
+        - Project overview: project-overview.md
+        - System requirements: system-requirements.md
+        - About ArPI: about.md
     - End user:
         - Manual: end_users/index.md
         - Getting started: end_users/getting_started.md
@@ -120,9 +126,6 @@ nav:
         - Testing: developers/testing.md
         - Logging: developers/logging.md
         - Simulator: developers/simulator.md
-
-    - About: about.md
-
 extra:
   social:
     - icon: fontawesome/brands/slack 

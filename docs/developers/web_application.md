@@ -128,17 +128,21 @@ You can update the translations of the application with the following command.
 npm run extract-i18n
 ```
 
-This command will extract the translations from the source code and update the translation files.
-The translations are stored in "webapplication/src/locales".
+Run the command from the `webapplication` directory. It extracts translatable
+strings and merges them into the configured XLIFF catalogs in `src/locales`.
+The current translation catalogs are `messages.hu.xlf` (Hungarian) and
+`messages.it.xlf` (Italian); English is the source language.
 
-You can use tools like [POEDIT](https://poedit.net/) to manage the translations.
+1. Mark user-visible template text with Angular's `i18n` attribute. In
+   TypeScript, use `$localize` for user-visible strings.
+2. Run `npm run extract-i18n` to add or refresh messages in the catalogs.
+3. Translate each message's `<target>` in the relevant `messages.<locale>.xlf`
+   file, preserving its source text and message ID.
+4. Build the production application to check the localized catalogs:
 
-After the translations are updated you can build the application with the new translations
-and deploy it.
+   ```bash
+   ng build --configuration=production --localize
+   ```
 
-* [build production web application](#production_1)
-* [deploy to raspberry pi](deployment.md#deploying-components)
-
-
-!!! todo
-    Document adding new translations
+Adding another language also requires registering its locale and XLIFF catalog
+in the Angular configuration before extracting and translating its messages.

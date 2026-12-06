@@ -46,9 +46,7 @@ Before installing the ArPI to a running Raspberry PI system [get the code](index
 2. Check the installation configuration file (update the values for your installation environment): install/install.yaml.
 ```yaml
 # yaml-language-server: $schema=install_schema.json
-# access of the installed arpi system
-# yaml-language-server: $schema=install_schema.json
-# access of the arpi host
+# access credentials for the target ArPI host
 arpi_access:
   hostname: arpi.local
   password: ## SSH password ##

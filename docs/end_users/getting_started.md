@@ -17,7 +17,7 @@ For more details on how to register devices, see the [registration](register.md)
 Users can access the system through the web interface locally or remotely, but the remote access requires
 some additional setup (see: [Network configuration](network.md))
 
-* For local access, try the default address: `http://arpi.local`
+* For local access, try the default address: `https://arpi.local`
 
 On the web interface, you can login with your user's access code.
 The default access code for the admin user is `1234`.
